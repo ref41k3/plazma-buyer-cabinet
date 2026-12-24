@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет покупателя — заявка №853933</title>
+<meta name="description" content="Кабинет покупателя: заявка, товарные позиции, счёт и связь с поставщиком.">
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="scenarios.js"></script><script defer src="app.js"></script>
+</head>
+<body data-design="document" data-screen="home">
+<div class="review">
+  <div class="review-inner"><span class="review-title">Проверка прототипа</span><span class="review-note">Учебные данные</span><button id="mobile-preview" type="button" aria-pressed="false">Вид телефона</button></div>
+  <details class="demo-settings" open><summary>Демонстрационные настройки</summary><div class="shell demo-controls" aria-label="Демонстрационные настройки для проверки"><strong>Демо-режим</strong><label>Состояние заявки<select id="order-state"><option value="received">Получена</option><option value="matching" selected>Подбор товаров</option><option value="review">Согласование предложения</option><option value="payment">Ожидание оплаты</option><option value="preparing">Подготовка к отгрузке</option><option value="shipping">Отгрузка</option><option value="delivered">Получена покупателем</option></select></label><label>Позиция 10<select id="item-state"><option value="pending">В подборе</option><option value="matched">Подобран</option><option value="alternative">Предложена замена</option><option value="partial">Подобран частично</option><option value="clarify">Требуется уточнение</option><option value="unavailable">Нет в наличии</option><option value="excluded" disabled>Исключён</option></select></label><button id="reset-demo" type="button">Сбросить</button></div></details>
+</div>
+<header class="app-header"><div class="shell app-header-inner">
+  <a class="brand" href="#main" data-screen-choice="home"><span class="brand-emblem" aria-hidden="true"><i></i><i></i></span><span>Кабинет покупателя</span></a>
+  <div class="account"><span class="account-name">ООО Учебный покупатель</span><span class="avatar" aria-hidden="true">УП</span></div>
+</div></header>
+<main id="main" class="shell">
+  <div class="order-heading">
+    <div><p class="breadcrumb">Моя заявка</p><h1>Заявка <span>№853933</span></h1><p class="buyer-name">ООО Учебный покупатель</p></div>
+    <div class="heading-status"><span id="order-badge" class="status-chip progress-chip"><span class="dot"></span>В обработке</span></div>
+  </div>
+  <div class="workspace">
+    <section class="summary" aria-label="Обзор заявки">
+      <div class="status-section">
+        <h2 class="section-label">Обработка заявки</h2>
+        <div class="mobile-stage"><div><strong id="stage-short">Этап 2 из 6 · Подбор</strong><button id="stage-details" type="button" class="stage-btn" data-panel="stages">Все этапы</button></div><div class="stage-segments" id="stage-segments" aria-hidden="true"></div><small id="stage-next">Следующий: согласование</small></div><ol class="steps" id="stage-list">
+          <li class="done"><span class="step-marker">✓</span><span>Получена</span></li>
+          <li class="current"><span class="step-marker">2</span><span>Подбор</span></li>
+          <li><span class="step-marker">3</span><span>Согласование</span></li>
+          <li><span class="step-marker">4</span><span>Ожидание оплаты</span></li>
+          <li><span class="step-marker">5</span><span>Отгрузка</span></li>
+          <li><span class="step-marker">6</span><span>Получение</span></li>
+        </ol>
+        <p class="status-copy" id="stage-copy">Подобрано 9 позиций. Поставщик продолжает поиск ещё одной.</p>
+      </div>
+      <div class="metrics">
+        <div class="amount metric"><p class="section-label" id="amount-label">Предварительная стоимость</p><strong id="total" class="metric-value">131 786 ₽</strong><p id="amount-note">По 9 из 10 позиций · итог может измениться</p></div>
+        <div class="progress metric"><div class="metric-line"><p class="section-label" id="count-label">Подбор товаров</p><strong id="count" class="metric-value">9<span> / 10</span></strong></div><div class="progress-track" role="progressbar" aria-valuenow="9" aria-valuemin="0" aria-valuemax="10" aria-label="Подобрано 9 из 10"><div></div></div><p id="count-note">1 позиция ожидает подбора</p><button type="button" class="view-items" data-screen-choice="items">К товарным позициям <span class="chevron" aria-hidden="true"></span></button></div>
+      </div>
+    </section>
+    <aside class="actions" aria-label="Оплата, отгрузка, реквизиты">
+      <div class="action-main">
+        <div class="action-head"><span class="section-label">Оплата</span><span id="payment-badge" class="payment-chip"><span class="dot"></span>Не оплачено</span></div>
+        <p id="invoice-title" class="invoice-title">Счёт DEMO-853933</p><p id="invoice-sub" class="invoice-sub">На 9 подобранных позиций</p>
+        <a id="download" class="primary download" href="materials/invoice-demo.pdf" download="invoice-demo.pdf"><span class="icon" data-icon="download"></span>Скачать счёт PDF</a>
+        <button id="invoice-note" type="button" class="invoice-note" data-panel="invoice"><span class="invoice-note-text">Одна позиция не включена в счёт.</span><span class="chevron" aria-hidden="true"></span></button>
+        <button id="agree-all" type="button" class="secondary payment-action" hidden>Согласовать предложение</button>
+        <button id="payment-report" type="button" class="secondary payment-action" data-panel="payment" hidden>Сообщить об оплате</button>
+        <p id="payment-help" class="payment-help" hidden></p><div id="change-warning" class="change-warning" hidden><strong>Количество уточняется</strong><p>Счёт и сумма относятся к текущему предложению. Согласование приостановлено до ответа поставщика.</p><button type="button" class="inline-action" data-screen-choice="items">Посмотреть изменения</button></div>
+      </div>
+      <div class="action-list">
+        <button class="action-row" data-panel="shipping"><span class="action-icon" data-icon="truck"></span><span class="action-copy"><strong>Отгрузка</strong><small id="shipping-label">Требует согласования</small></span><span class="chevron"></span></button>
+        <button class="action-row" data-panel="details"><span class="action-icon" data-icon="building"></span><span class="action-copy"><strong>Реквизиты</strong><small>Покупатель / плательщик</small></span><span class="chevron"></span></button>
+        <button class="action-row desktop-contact" data-panel="contact"><span class="action-icon" data-icon="chat"></span><span class="action-copy"><strong>Связь с поставщиком</strong><small>Вопросы по заявке</small></span><span class="chevron"></span></button>
+      </div>
+    </aside>
+    <section class="items" aria-labelledby="items-title">
+      <div class="mobile-page-heading"><h1>Товары</h1><p>Заявка №853933 · ООО Учебный покупатель</p></div>
+      <header class="items-heading"><h2 id="items-title">Товарные позиции <span class="item-count" id="items-count">10</span></h2><p id="items-summary" class="subtle">9 подобрано · 1 в подборе</p></header>
+      <div id="quantity-summary" class="change-warning quantity-summary" hidden></div>
+      <div class="pending-block" id="pending-block">
+        <div class="pending-top"><span class="warning-icon" data-icon="alert"></span><h3>Ожидает подбора</h3><span class="pending-count">1 позиция</span></div>
+        <div class="pending-item"><div><strong>Тройник DN160/110 45°</strong><p>4 шт. · Предложение ещё не сформировано</p></div><div class="pending-status"><span class="status-chip">В подборе</span><small>Не включён в счёт</small></div></div>
+      </div>
+      <div class="matched-header" id="matched-header"><h3>Подобрано поставщиком <span>9</span></h3><p class="subtle">Сроки отгрузки после оплаты</p></div>
+      <div id="product-list" class="product-list"></div>
+      <button id="show-all" type="button" class="expand-button" aria-expanded="false">Показать все 9 подобранных позиций <span class="chevron-down"></span></button>
+      <div class="item-total" id="item-total"><div><strong id="item-total-label">Итого по оценённым позициям</strong><p id="item-total-note">Одна позиция без цены. Итог предварительный.</p></div><b id="item-total-value">131 786 ₽</b></div>
+    </section>
+    <section class="contact-screen" aria-labelledby="contact-title"><div class="mobile-page-heading"><h1 id="contact-title">Связь с поставщиком</h1><p>Заявка №853933</p></div><div id="contact-page"></div></section>
+  </div>
+  <footer class="footer"><span>Учебная заявка · вымышленные реквизиты</span><span>Счёт не предназначен для реальных платежей.</span></footer>
+</main>
+<nav class="mobile-nav" aria-label="Разделы кабинета"><button data-screen-choice="home" aria-current="page"><span data-icon="home"></span>Главная</button><button data-screen-choice="items"><span data-icon="box"></span><span>Товары <sup id="nav-count" hidden></sup></span></button><button id="mobile-shipping" type="button" data-panel="shipping" aria-haspopup="dialog"><span data-icon="truck"></span>Отгрузка</button><button id="more-toggle" type="button" aria-expanded="false" aria-controls="more-menu"><span data-icon="more"></span>Ещё</button>
+  <div id="more-menu" class="more-menu" role="group" aria-label="Дополнительные разделы" hidden>
+    <button type="button" data-more-contact><span class="action-icon" data-icon="chat"></span><span class="action-copy"><strong>Связь с поставщиком</strong><small>Вопросы по заявке</small></span><span class="chevron" aria-hidden="true"></span></button>
+    <button type="button" data-panel="details"><span class="action-icon" data-icon="building"></span><span class="action-copy"><strong>Реквизиты</strong><small>Покупатель / плательщик</small></span><span class="chevron" aria-hidden="true"></span></button>
+  </div></nav>
+<dialog id="panel" aria-labelledby="panel-title"><div class="panel-top"><h2 id="panel-title"></h2><button class="close-btn" aria-label="Закрыть" data-close>×</button></div><div id="panel-body"></div></dialog>
+</body></html>
